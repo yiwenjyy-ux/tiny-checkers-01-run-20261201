@@ -43,13 +43,13 @@ def ev(B):
  for i,p in enumerate(B):
   if p:
    r=i//4;f=(i%4)*2+r%2;T+=1;c=3*(3-abs(3-f))+3*(3-abs(3-r))
-   if p==1:M+=100;S+=6*r+(r==0)*4
+   if p==1:M+=100;S+=6*r+(r==0)*4+(3-abs(3-f))
    elif p==2:M+=210;S+=c
-   elif p==-1:M-=100;S-=6*(7-r)+(r==7)*4
+   elif p==-1:M-=100;S-=6*(7-r)+(r==7)*4+(3-abs(3-f))
    else:M-=210;S-=c
  return S+M*(24-T)//48
 class Cut(Exception):pass
-TT={};NS=[0];QC=[0];BUD=8000
+TT={};NS=[0];QC=[0];BUD=12000
 def J(m):return any(abs(m[i+1]//4-m[i]//4)==2 for i in range(len(m)-1))
 def neg(B,s,d,a,b,pl):
  if pl>=40:return 0
